@@ -280,12 +280,24 @@ insyra.Return({"r2": r2_score([1, 2, 3], [1.1, 1.9, 3.2])})
                       "datafetch 可讀台灣期貨、零股與月營收資料。",
                       "數項相容性變動，包含最低需要 Go 1.26。"
                 ]
+          },
+          {
+                "version": "v0.3.6",
+                "items": [
+                      "CCL 更像 Excel：COUNTIF、SUMIF、IFERROR、DATE、TEXT 的 Excel 格式碼等，ROUND(1.005, 2) 跟 Excel 一樣是 1.01。",
+                      "新增 excel 與 preprocess 子套件，Excel 讀寫與縮放、編碼搬出核心，舊名稱標為棄用，0.4 移除。",
+                      "stats 新增 Cronbach's alpha，結果對齊 R 的 psych::alpha。",
+                      "quant 投資組合最佳化可以從現有部位出發，計入交易成本與換手、曝險上限。",
+                      "datafetch 加入富果行情、期貨法人籌碼、上市櫃全名單與央行利率。",
+                      "依 Barron 等人論文修正 nn 的 softmax 與交叉熵；GPU tanh 快約 90 倍，結果仍逐位相同。",
+                      "每次發版同步推出容器映像 ghcr.io/hazelnutparadise/insyra。"
+                ]
           }
     ],
     pierIntro: "這個版本線的重要性：",
     pierIntroValue:
       "華山文創園區從舊酒廠轉型為創意場域，重點從來不是保存過去，而是站在既有基礎上創造下一階段。v0.3 是同樣的定位：Pier-2 把真實資料分析需要的環節補齊之後，Huashan 開始向外開創——新的專業套件、更嚴謹的統計底層、更可組合的輸出介面，讓 Insyra 從「能用於真實分析」走向「開拓新的分析場景」。",
-    currentNote: "目前最新發布版本為 v0.3.5，延續 Huashan 華山「Create for the Next，開創新數界」的主題。",
+    currentNote: "目前最新發布版本為 v0.3.6，延續 Huashan 華山「Create for the Next，開創新數界」的主題。",
     history: {
       text: "查看歷史版本",
       href: "#VersionHistory",

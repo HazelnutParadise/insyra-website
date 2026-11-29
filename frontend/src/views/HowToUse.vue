@@ -52,6 +52,36 @@
                             .text
                     }}
                 </a>
+                <p class="container-intro">
+                    {{
+                        currentMessages.HowToUse.installationSection.container
+                            .description
+                    }}
+                </p>
+                <div class="terminal-window">
+                    <div class="terminal-header">
+                        <span class="terminal-button"></span>
+                        <span class="terminal-button"></span>
+                        <span class="terminal-button"></span>
+                    </div>
+                    <div class="terminal-content">
+                        <pre><code>docker run --rm -it -v "$PWD":/work ghcr.io/hazelnutparadise/insyra:0.3.6</code></pre>
+                    </div>
+                </div>
+                <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    :href="
+                        currentMessages.HowToUse.installationSection.container
+                            .docs.link
+                    "
+                    class="cyber-link"
+                >
+                    {{
+                        currentMessages.HowToUse.installationSection.container
+                            .docs.text
+                    }}
+                </a>
             </section>
 
             <!-- Quick Links Section -->
@@ -472,6 +502,10 @@ h2 {
     display: block;
     border: none;
     box-shadow: none;
+}
+
+.container-intro {
+    margin-top: 28px;
 }
 
 .cyber-link {

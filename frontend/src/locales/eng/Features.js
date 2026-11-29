@@ -92,7 +92,7 @@ func main() {
     ccl: {
       title: "Column Calculation Language (CCL)",
       description:
-        "CCL gives Insyra an Excel-like column language for derived fields, conditional branches, row and column references, an expanded set of math functions, and reusable logic that also extends into Parquet workflows.",
+        "CCL gives Insyra an Excel-like column language for derived fields, conditional branches, row and column references, an expanded set of math functions, and reusable logic that also extends into Parquet workflows. Since v0.3.6 its names and answers follow Excel: write COUNTIF, SUMIF, IFERROR, DATE or ROUNDUP the way you would in a spreadsheet, and give TEXT an Excel format code.",
       collapse: {
         title: "CCL Example",
         content: `package main
@@ -166,7 +166,9 @@ func main() {
         descriptions: {
           first: `Provides data retrieval utilities including Google Maps Store reviews, Yahoo Finance market data, and <strong>TWGeocoding</strong> reverse geocoding for Taiwan (turning coordinates into county / township / village, with single-point and batch queries, built-in rate-limit handling, and optional caching).<br/>
 <br/>
-v0.3.2 adds <strong>TWStock</strong> for the Taiwan market: daily prices, institutional trades, margin balances, and the full quote table across both TWSE and TPEx, plus ex-rights reference prices and back-adjusted prices (<strong>DailyPricesAdjusted</strong>) so a return series no longer shows a fake loss on ex-dividend days. Ranges spanning months page automatically, with request throttling and retries built in.`,
+v0.3.2 adds <strong>TWStock</strong> for the Taiwan market: daily prices, institutional trades, margin balances, and the full quote table across both TWSE and TPEx, plus ex-rights reference prices and back-adjusted prices (<strong>DailyPricesAdjusted</strong>) so a return series no longer shows a fake loss on ex-dividend days. Ranges spanning months page automatically, with request throttling and retries built in.<br/>
+<br/>
+v0.3.6 brings more of the Taiwan market: <strong>Fugle</strong>'s stock, futures and options data with a live WebSocket stream; FinMind's <strong>institutional futures</strong> positions back to 2018; <strong>TWStock.Listings</strong> for every TWSE and TPEx listing, including delisted ones; and <strong>TWCentralBank</strong> for the overnight call-loan rate and the one-year deposit rate.`,
           end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/datafetch">datafetch package documentation</a>',
         },
         collapses: {
@@ -213,7 +215,9 @@ func main() {
         descriptions: {
           first: `Provides practical statistical analysis helpers including skewness, kurtosis, hypothesis testing, regression, PCA, <strong>clustering</strong>, and <strong>factor analysis</strong>.<br/>
 <br/>
-Internally refactored to use Gonum wherever possible, with results aligned to the <strong>R language</strong> where appropriate. Functions now return errors explicitly instead of silently logging warnings, and the new Mutex + fast-goid AtomicActor delivers <strong>5–24x</strong> speedups across many statistical methods. Since v0.3, quantile calculation is standardized on <strong>R Type 7</strong> across the library, and the normal-distribution helpers <strong>NormCDF / NormPPF</strong> are now public.`,
+Internally refactored to use Gonum wherever possible, with results aligned to the <strong>R language</strong> where appropriate. Functions now return errors explicitly instead of silently logging warnings, and the new Mutex + fast-goid AtomicActor delivers <strong>5–24x</strong> speedups across many statistical methods. Since v0.3, quantile calculation is standardized on <strong>R Type 7</strong> across the library, and the normal-distribution helpers <strong>NormCDF / NormPPF</strong> are now public.<br/>
+<br/>
+Survey work gets <strong>CronbachAlpha</strong> in v0.3.6: raw and standardized alpha, item statistics, Feldt's confidence interval and Guttman's lambda 6, matching R's psych::alpha. The same release adds autocorrelation with Ljung-Box, the runs test and Wright's variance ratio.`,
           end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/stats">stats package documentation</a>',
         },
         collapses: {
@@ -283,7 +287,9 @@ func main() {
         descriptions: {
           first: `New in v0.3, the quantitative-finance package for evaluating trading strategies and portfolios: performance metrics (<strong>Sharpe</strong>, Sortino, Calmar, information ratio, max drawdown and drawdown series, annualized return), tail risk (<strong>VaR / CVaR</strong>, historical and parametric), market exposure and attribution (<strong>beta / CAPM</strong>, multi-factor models), option pricing (<strong>Black-Scholes</strong> and implied volatility), mean-variance <strong>portfolio optimization</strong> with the efficient frontier, <strong>block-bootstrap</strong> scenario simulation, plus backtest-overfitting diagnostics (<strong>PSR / DSR / PBO</strong>, the Bailey &amp; López de Prado framework) and <strong>walk-forward</strong> validation.<br/>
 <br/>
-Complementary to finance: where finance uses fixed-point decimals for high precision, <strong>quant</strong> follows industry convention and works in floating point for return and equity-curve analytics.`,
+Complementary to finance: where finance uses fixed-point decimals for high precision, <strong>quant</strong> follows industry convention and works in floating point for return and equity-curve analytics.<br/>
+<br/>
+Since v0.3.6, <strong>OptimizePortfolio</strong> plans a rebalance from the weights you already hold, with trading costs, turnover, exposure limits and neutrality constraints, agreeing with cvxpy to about 1e-11. Backtests can go short, and Jegadeesh and Titman's momentum portfolios are one call away.`,
           end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/quant">quant package documentation</a>',
         },
         collapses: {
@@ -567,7 +573,7 @@ func main() {
         title: "csvxl",
         subTitle: "CSV and Excel Processing",
         descriptions: {
-          first: `Read, write, and convert structured spreadsheet-friendly files, especially when you need quick CSV and Excel interchange.`,
+          first: `Convert CSV files into an Excel workbook and back without building a table, for quick CSV and Excel interchange. To read a sheet into a DataTable, use <strong>excel</strong>.`,
           end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/csvxl">csvxl package documentation</a>',
         },
         collapses: {
@@ -591,6 +597,22 @@ func main() {
             codeLanguage: "go",
             copyButtonText: "Copy",
           },
+        },
+      },
+      {
+        title: "excel",
+        subTitle: "Excel Reading and Writing",
+        descriptions: {
+          first: `Read an Excel sheet into a DataTable, or write a DataTable as a sheet, with column types inferred. New in v0.3.6, it replaces the core ReadExcelSheet, ToExcel and related names; from 0.4, a program that never touches Excel no longer compiles the Excel library.`,
+          end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/excel">excel package documentation</a>',
+        },
+      },
+      {
+        title: "preprocess",
+        subTitle: "Preparing Data for Models",
+        descriptions: {
+          first: `Scaling, categorical encoding and missing-value imputation before a model. Each step is fitted on training data and applied with the same parameters to the test set, so a test set never sees its own statistics. New in v0.3.6, it replaces the core StandardScale, OneHotEncode and related methods.`,
+          end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/preprocess">preprocess package documentation</a>',
         },
       },
       {
@@ -696,7 +718,7 @@ insyra.Return({"success": True, "message": "Plot created"})
         title: "parquet",
         subTitle: "Parquet File Support",
         descriptions: {
-          first: `Read and write Apache Parquet with deep integration into Insyra's DataTable and DataList workflows, including streaming reads, column selection, and CCL-based filtering.`,
+          first: `Read and write Apache Parquet with deep integration into Insyra's DataTable and DataList workflows, including streaming reads, column selection, and CCL-based filtering. Since v0.3.6 filtered rows can arrive batch by batch, and a filter can explain how it would run, including whether it loads whole columns, before reading anything.`,
           end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/parquet">parquet package documentation</a>',
         },
         collapses: {
@@ -732,6 +754,14 @@ func main() {
             codeLanguage: "go",
             copyButtonText: "Copy",
           },
+        },
+      },
+      {
+        title: "arrowipc",
+        subTitle: "Arrow IPC and Feather",
+        descriptions: {
+          first: `Read-only support for Arrow IPC and Feather V2 files: inspect the schema, then read into DataTables batch by batch, with cancellation. New in v0.3.6.`,
+          end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/arrowipc">arrowipc package documentation</a>',
         },
       },
       {

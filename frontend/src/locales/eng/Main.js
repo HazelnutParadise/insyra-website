@@ -281,13 +281,25 @@ insyra.Return({"r2": r2_score([1, 2, 3], [1.1, 1.9, 3.2])})
                       "datafetch reads Taiwan futures, odd-lot and monthly-revenue data.",
                       "Several compatibility changes, starting with Go 1.26 as the minimum."
                 ]
+          },
+          {
+                "version": "v0.3.6",
+                "items": [
+                      "CCL reads more like Excel: COUNTIF, SUMIF, IFERROR, DATE, Excel format codes in TEXT and more, and ROUND(1.005, 2) is 1.01 as in Excel.",
+                      "New excel and preprocess packages take Excel I/O, scaling and encoding out of the core; the old names are deprecated and removed in 0.4.",
+                      "stats adds Cronbach's alpha, matching R's psych::alpha.",
+                      "quant plans a portfolio rebalance from current holdings, with trading costs, turnover and exposure limits.",
+                      "datafetch adds Fugle market data, institutional futures positions, every TWSE and TPEx listing, and central-bank rates.",
+                      "nn's softmax and cross-entropy are fixed following Barron et al.; GPU tanh is about 90 times faster and still bit for bit.",
+                      "Every release now ships a container image, ghcr.io/hazelnutparadise/insyra."
+                ]
           }
     ],
     pierIntro: "Why This Release Line Matters: ",
     pierIntroValue:
       'Huashan 1914 Creative Park rose from the former Taipei Winery — its point was never preserving the past, but using that foundation to create what comes next. v0.3 takes the same stance: after Pier-2 filled in the pieces real-world analysis needs, Huashan starts creating outward — new specialized packages, a more rigorous statistical core, and more composable output interfaces — moving Insyra from "ready for real analysis" toward "opening new analytical ground."',
     currentNote:
-      "v0.3.5 is the latest published release in the Huashan line, themed Create for the Next.",
+      "v0.3.6 is the latest published release in the Huashan line, themed Create for the Next.",
     history: {
       text: "View version history",
       href: "#VersionHistory",

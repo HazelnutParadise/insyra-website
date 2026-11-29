@@ -8,6 +8,14 @@ export const HowToUse = {
       text: "Go Beginner?",
       link: "https://github.com/HazelnutParadise/insyra?tab=readme-ov-file#for-those-new-to-golang",
     },
+    container: {
+      description:
+        "No Go on this machine? With Docker, one command opens the Insyra REPL on the files in your current folder. The image carries the insyra CLI and a full Go toolchain, for amd64 and arm64.",
+      docs: {
+        text: "About the container image",
+        link: "https://github.com/HazelnutParadise/insyra/blob/main/Docs/container.md",
+      },
+    },
   },
   ideSection: {
     title: "Dedicated IDE: Idensyra",

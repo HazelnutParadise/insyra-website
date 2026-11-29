@@ -8,6 +8,14 @@ export const HowToUse = {
       text: "Go 初學者？",
       link: "https://github.com/HazelnutParadise/insyra/blob/main/README_TW.md#%E8%87%B4%E5%88%9D%E5%AD%B8%E8%80%85",
     },
+    container: {
+      description:
+        "不想裝 Go？只要有 Docker，一行指令就能打開 Insyra REPL，目前資料夾裡的檔案直接拿來分析。映像內含 insyra CLI 與完整 Go 工具鏈，amd64 與 arm64 都有。",
+      docs: {
+        text: "容器映像說明",
+        link: "https://github.com/HazelnutParadise/insyra/blob/main/Docs/container.md",
+      },
+    },
   },
   ideSection: {
     title: "專屬 IDE：Idensyra",

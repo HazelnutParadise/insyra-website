@@ -91,7 +91,7 @@ func main() {
     ccl: {
       title: "Column Calculation Language (CCL)",
       description:
-        "CCL 讓 Insyra 擁有類似 Excel 的欄位公式語言，可處理衍生欄位、條件判斷、列欄參照、聚合運算與大量數學函數，並可延伸到 Parquet 工作流。",
+        "CCL 讓 Insyra 擁有類似 Excel 的欄位公式語言，可處理衍生欄位、條件判斷、列欄參照、聚合運算與大量數學函數，並可延伸到 Parquet 工作流。v0.3.6 起函式名稱與答案向 Excel 看齊，COUNTIF、SUMIF、IFERROR、DATE、ROUNDUP 都能照 Excel 的習慣寫，TEXT 也看得懂 Excel 的格式碼。",
       collapse: {
         title: "使用範例",
         content: `package main
@@ -165,7 +165,9 @@ func main() {
         descriptions: {
           first: `提供資料獲取功能，包含 Google 地圖商家評論、Yahoo Finance 市場資料，以及台灣逆地理編碼 <strong>TWGeocoding</strong>（將經緯度轉成縣市／鄉鎮／村里，支援單點與批次查詢、內建速率限制處理與可選快取）。<br/>
 <br/>
-v0.3.2 新增台股資料來源 <strong>TWStock</strong>：涵蓋上市（TWSE）與上櫃（TPEx）的每日收盤行情、三大法人買賣超、融資融券餘額與全市場報價表，並提供除權息參考價與還原股價（<strong>DailyPricesAdjusted</strong>），讓報酬序列不會在除權息日出現假跌幅。跨月區間會自動分頁，內建請求節流與重試。`,
+v0.3.2 新增台股資料來源 <strong>TWStock</strong>：涵蓋上市（TWSE）與上櫃（TPEx）的每日收盤行情、三大法人買賣超、融資融券餘額與全市場報價表，並提供除權息參考價與還原股價（<strong>DailyPricesAdjusted</strong>），讓報酬序列不會在除權息日出現假跌幅。跨月區間會自動分頁，內建請求節流與重試。<br/>
+<br/>
+v0.3.6 再補上台灣市場資料：<strong>富果（Fugle）</strong>的股票、期貨與選擇權行情，含 WebSocket 即時串流；FinMind 的<strong>期貨三大法人</strong>籌碼，可回溯到 2018 年；<strong>TWStock.Listings</strong> 列出上市櫃全部公司，包含已下市櫃的；<strong>TWCentralBank</strong> 提供央行公布的金融業隔夜拆款利率與一年期定存利率。`,
           end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/datafetch">datafetch 套件包說明文件</a>',
         },
         collapses: {
@@ -212,7 +214,9 @@ func main() {
         descriptions: {
           first: `提供實用的統計分析工具，包含偏度、峰度、假設檢定、回歸分析、PCA、<strong>集群分析</strong>、<strong>因素分析</strong>、<strong>廣義線性模型（GLM，含 logistic／Poisson）</strong>與<strong>無母數檢定</strong>（Wilcoxon、Mann-Whitney U、Kruskal-Wallis、Friedman）。<br/>
 <br/>
-內部已重構為盡量使用 Gonum，並進一步對齊 <strong>R 語言</strong>的使用習慣。函式現在會明確回傳錯誤而不是只丟 warning，且在新版 Mutex + fast-goid AtomicActor 加持下，多個統計方法的執行速度提升了 <strong>5–24 倍</strong>。v0.3 起分位數計算全面統一為 <strong>R Type 7</strong>，並公開常態分布函數 <strong>NormCDF／NormPPF</strong>。`,
+內部已重構為盡量使用 Gonum，並進一步對齊 <strong>R 語言</strong>的使用習慣。函式現在會明確回傳錯誤而不是只丟 warning，且在新版 Mutex + fast-goid AtomicActor 加持下，多個統計方法的執行速度提升了 <strong>5–24 倍</strong>。v0.3 起分位數計算全面統一為 <strong>R Type 7</strong>，並公開常態分布函數 <strong>NormCDF／NormPPF</strong>。<br/>
+<br/>
+做問卷的人可以直接用 v0.3.6 新增的 <strong>CronbachAlpha</strong> 算信度：原始與標準化 alpha、各題統計、Feldt 信賴區間與 Guttman lambda 6，結果對齊 R 的 psych::alpha。同版也加入 Ljung-Box 自我相關檢定、連檢定（runs test）與 Wright 變異數比。`,
           end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/stats">stats 套件包說明文件</a>',
         },
         collapses: {
@@ -283,7 +287,9 @@ func main() {
         descriptions: {
           first: `v0.3 全新推出的量化金融套件，用於評估交易策略與投資組合：績效指標（<strong>Sharpe</strong>、Sortino、Calmar、資訊比率、最大回撤與回撤序列、年化報酬）、尾端風險（<strong>VaR／CVaR</strong>，歷史法與參數法）、市場曝險與歸因（<strong>Beta／CAPM</strong>、多因子模型）、選擇權定價（<strong>Black-Scholes</strong> 與隱含波動率）、均異數<strong>投資組合最佳化</strong>與效率前緣、<strong>block bootstrap</strong> 情境模擬，以及回測過擬合診斷（<strong>PSR／DSR／PBO</strong>，Bailey &amp; López de Prado 框架）與 <strong>walk-forward</strong> 滾動驗證。<br/>
 <br/>
-與 finance 定位互補：finance 以定點小數追求高精度，<strong>quant</strong> 依業界慣例用浮點數處理報酬與資產曲線分析。`,
+與 finance 定位互補：finance 以定點小數追求高精度，<strong>quant</strong> 依業界慣例用浮點數處理報酬與資產曲線分析。<br/>
+<br/>
+v0.3.6 起，<strong>OptimizePortfolio</strong> 能從手上現有的部位規劃調倉，把交易成本、換手率、多空曝險上限與中性限制一起算進去，結果與 cvxpy 相差約 1e-11。回測可以放空，也能直接建出 Jegadeesh 與 Titman 的動能投資組合。`,
           end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/quant">quant 套件包說明文件</a>',
         },
         collapses: {
@@ -567,7 +573,7 @@ func main() {
         title: "csvxl",
         subTitle: "CSV 與 Excel 處理",
         descriptions: {
-          first: `處理 CSV 與 Excel 之間的讀寫與轉換，適合做快速匯入匯出與報表交換。`,
+          first: `不建表格，直接把 CSV 檔轉成 Excel 活頁簿或轉回來，適合快速匯入匯出與報表交換。要把工作表讀成 DataTable，請用 <strong>excel</strong>。`,
           end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/csvxl">csvxl 套件包說明文件</a>',
         },
         collapses: {
@@ -591,6 +597,22 @@ func main() {
             codeLanguage: "go",
             copyButtonText: "複製",
           },
+        },
+      },
+      {
+        title: "excel",
+        subTitle: "Excel 讀寫",
+        descriptions: {
+          first: `把 Excel 工作表讀成 DataTable，或把 DataTable 寫成工作表，欄位型別會自動判斷。v0.3.6 新增，取代核心的 ReadExcelSheet、ToExcel 等名稱；到了 0.4，用不到 Excel 的程式就不會把 Excel 函式庫編進去。`,
+          end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/excel">excel 套件說明文件</a>',
+        },
+      },
+      {
+        title: "preprocess",
+        subTitle: "建模前處理",
+        descriptions: {
+          first: `建模前的縮放、類別編碼與缺漏值補值都在這裡。每一步都是先用訓練資料擬合，再用同一組參數處理測試資料，測試集不會偷看到自己的統計量。v0.3.6 新增，取代核心的 StandardScale、OneHotEncode 等方法。`,
+          end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/preprocess">preprocess 套件說明文件</a>',
         },
       },
       {
@@ -696,7 +718,7 @@ insyra.Return({"success": True, "message": "Plot created"})
         title: "parquet",
         subTitle: "Parquet 檔案支援",
         descriptions: {
-          first: `提供 Apache Parquet 讀寫能力，並與 Insyra 的 DataTable / DataList 深度整合，支援串流、欄位選取與 CCL 篩選。`,
+          first: `提供 Apache Parquet 讀寫能力，並與 Insyra 的 DataTable / DataList 深度整合，支援串流、欄位選取與 CCL 篩選。v0.3.6 起篩選結果可以分批取得，讀檔前也能先看篩選打算怎麼跑、會不會整欄載入。`,
           end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/parquet">parquet 套件包說明文件</a>',
         },
         collapses: {
@@ -732,6 +754,14 @@ func main() {
             codeLanguage: "go",
             copyButtonText: "複製",
           },
+        },
+      },
+      {
+        title: "arrowipc",
+        subTitle: "Arrow IPC 與 Feather",
+        descriptions: {
+          first: `唯讀的 Arrow IPC 與 Feather V2 檔案支援，可以先檢查結構，再分批讀成 DataTable，讀到一半也能取消。v0.3.6 新增。`,
+          end: '<a target="_blank" href="https://hazelnutparadise.github.io/insyra/#/arrowipc">arrowipc 套件說明文件</a>',
         },
       },
       {
